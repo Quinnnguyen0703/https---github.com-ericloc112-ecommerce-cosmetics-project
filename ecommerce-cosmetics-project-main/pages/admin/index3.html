@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../../">
+  <title>Admin Console | TEAVENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --tv-primary: #8b1e24;
+      --tv-primary-dark: #681419;
+      --tv-cream: #fdf8f6;
+      --tv-ink: #1f1b1a;
+      --tv-muted: #6b7280;
+      --tv-border: #e5e7eb;
+      --tv-glass: rgba(255, 255, 255, 0.95);
+    }
+
+    * { box-sizing: border-box; }
+
+    body.tv-admin-body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      color: var(--tv-ink);
+      background:
+        linear-gradient(135deg, rgba(42, 11, 14, 0.74), rgba(139, 30, 36, 0.44)),
+        url("images/hero.jpg") center/cover fixed no-repeat;
+    }
+
+    .tv-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+
+    /* Sidebar */
+    .tv-sidebar {
+      background: rgba(36, 10, 13, 0.92);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .tv-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 8px;
+    }
+    .tv-brand h1 { margin: 0; font-family: "Playfair Display", serif; font-size: 20px; letter-spacing: 0.4px; }
+    .tv-brand span { font-size: 11px; letter-spacing: 1.4px; color: #f3d5d7; display: block; }
+
+    .tv-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #f3e8e9;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tv-nav-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .tv-nav-btn:focus-visible { outline: 2px solid #f3d5d7; outline-offset: 2px; }
+    .tv-nav-btn.is-active {
+      background: var(--tv-primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .tv-sidebar-foot {
+      margin-top: auto;
+      display: grid;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Main & Topbar */
+    .tv-main { display: flex; flex-direction: column; min-width: 0; }
+    .tv-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--tv-glass);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--tv-border);
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .tv-topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tv-search {
+      width: min(280px, 65vw);
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+    .tv-role-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tv-cream);
+      border: 1px solid #e6c6c8;
+      color: var(--tv-primary);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tv-content { padding: 22px 24px 48px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    .admin-status { min-height: 22px; margin: 0 0 12px; font-weight: 600; }
+
+    /* KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--tv-glass);
+      border: 1px solid var(--tv-border);
+      border-left: 4px solid var(--tv-primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+    .kpi-card span { font-size: 12px; color: var(--tv-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-card h3 { font-size: 24px; color: var(--tv-primary); margin: 6px 0 0; }
+
+    /* Panel & Table */
+    .admin-panel {
+      background: var(--tv-glass);
+      border: 1px solid var(--tv-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .admin-panel.is-active { display: block; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .panel-head h3 { margin: 0; font-family: "Playfair Display", serif; color: var(--tv-primary); font-size: 20px; }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #eceff2; background: #fff; }
+    .admin-table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 14px; }
+    .admin-table th,
+    .admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eceff2;
+      text-align: left;
+      vertical-align: top;
+    }
+    .admin-table tbody tr:last-child td { border-bottom: 0; }
+    .admin-table th {
+      background: var(--tv-cream);
+      color: var(--tv-primary);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .admin-table input,
+    .admin-table textarea,
+    .admin-table select,
+    .inline-form input,
+    .inline-form textarea,
+    .drawer-form input,
+    .drawer-form select,
+    .drawer-form textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 90px;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+    .admin-table textarea,
+    .inline-form textarea { min-height: 58px; resize: vertical; }
+    .inline-form {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr)) auto;
+      align-items: end;
+      gap: 10px;
+      margin: 12px 0 6px;
+    }
+    .inline-form label,
+    .drawer-form label { display: grid; gap: 6px; font-weight: 600; font-size: 13px; }
+    .row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row-status { display: block; min-width: 90px; margin-top: 4px; font-size: 12px; }
+
+    /* Drawer */
+    .tv-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      z-index: 60;
+    }
+    .tv-backdrop.is-open { display: block; }
+    .tv-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(620px, 100vw);
+      background: #fff;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.24);
+    }
+    .tv-drawer.is-open { display: flex; }
+    .tv-drawer-head,
+    .tv-drawer-foot {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--tv-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+    .tv-drawer-foot { border-bottom: 0; border-top: 1px solid var(--tv-border); justify-content: flex-end; }
+    .tv-drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; background: var(--tv-cream); }
+    .drawer-form { display: grid; gap: 14px; }
+
+    .tv-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: grid;
+      gap: 10px;
+    }
+    .tv-box-title {
+      font-weight: 700;
+      color: var(--tv-primary);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .tv-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tv-preview-wrap {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: var(--tv-cream);
+    }
+    .tv-preview-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Detail Modal */
+    .tv-detail-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      z-index: 90;
+      padding: 20px;
+      overflow: auto;
+    }
+    .tv-detail-modal {
+      max-width: 820px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .tv-detail-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tv-detail-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tv-detail-pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+    /* Toast */
+    .tv-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      display: none;
+      max-width: 380px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    @media (max-width: 900px) {
+      .tv-shell { grid-template-columns: 1fr; }
+      .tv-sidebar {
+        position: sticky;
+        top: 0;
+        height: auto;
+        z-index: 40;
+        flex-direction: row;
+        overflow-x: auto;
+        align-items: center;
+        padding: 10px;
+      }
+      .tv-brand, .tv-sidebar-foot { display: none; }
+      .tv-nav-btn { width: auto; white-space: nowrap; flex-shrink: 0; }
+      .tv-topbar { position: static; padding: 12px 16px; }
+      .tv-content { padding: 16px; }
+      .inline-form, .tv-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .tv-detail-stats, .tv-detail-menu { grid-template-columns: 1fr; }
+      .tv-detail-backdrop { padding: 10px; }
+    }
+  </style>
+</head>
+<body class="tv-admin-body">
+  <div class="tv-shell">
+    <aside class="tv-sidebar" aria-label="Điều hướng quản trị">
+      <div class="tv-brand">
+        <i class="fa-solid fa-mug-hot fa-lg" aria-hidden="true"></i>
+        <div><h1>TEAVENTO</h1><span>ADMIN CONSOLE</span></div>
+      </div>
+
+      <button type="button" class="tv-nav-btn is-active" data-panel="admin-customers">
+        <i class="fa-solid fa-users" aria-hidden="true"></i> Khách hàng
+      </button>
+      <button type="button" class="tv-nav-btn" data-panel="admin-orders">
+        <i class="fa-solid fa-receipt" aria-hidden="true"></i> Đơn hàng
+      </button>
+      <button type="button" class="tv-nav-btn" data-panel="admin-bookings">
+        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Yêu cầu cũ
+      </button>
+      <button type="button" class="tv-nav-btn" data-panel="admin-categories">
+        <i class="fa-solid fa-tags" aria-hidden="true"></i> Danh mục
+      </button>
+      <button type="button" class="tv-nav-btn" data-panel="admin-services">
+        <i class="fa-solid fa-utensils" aria-hidden="true"></i> Sản phẩm &amp; Gói
+      </button>
+      <button type="button" class="tv-nav-btn" data-panel="admin-users">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Phân quyền &amp; User
+      </button>
+
+      <div class="tv-sidebar-foot">
+        <a href="index.html" class="btn btn-outline">Trang chủ</a>
+        <button type="button" class="btn btn-primary" id="admin-logout">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="tv-main">
+      <header class="tv-topbar">
+        <div>
+          <span class="section-label" style="margin:0;">ADMIN DASHBOARD &amp; CRUD</span>
+          <h2 id="tv-active-title" style="margin:2px 0 0;font-size:20px;">Quản lý thông tin khách hàng</h2>
+        </div>
+        <div class="tv-topbar-actions">
+          <input type="search" id="admin-search" class="tv-search" placeholder="Tìm nhanh trong bảng đang mở..." aria-label="Tìm nhanh trong bảng đang mở">
+          <span class="tv-role-pill" id="admin-current-role">Role: Admin</span>
+          <button type="button" class="btn btn-outline" id="admin-refresh">Tải lại</button>
+        </div>
+      </header>
+
+      <main class="tv-content">
+        <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Khách hàng</span><h3 id="kpi-customers">—</h3></div>
+          <div class="kpi-card"><span>Đơn hàng</span><h3 id="kpi-orders">—</h3></div>
+          <div class="kpi-card"><span>Đơn chờ xác nhận</span><h3 id="kpi-pending">—</h3></div>
+          <div class="kpi-card"><span>Yêu cầu đặt tiệc cũ</span><h3 id="kpi-bookings">—</h3></div>
+          <div class="kpi-card"><span>Danh mục sản phẩm</span><h3 id="kpi-categories">—</h3></div>
+        </div>
+
+        <section class="admin-panel is-active" id="admin-customers">
+          <div class="panel-head"><h3>Quản lý thông tin khách hàng</h3></div>
+          <p id="customers-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tài khoản</th><th>Email</th><th>Họ tên</th><th>Điện thoại</th>
+                  <th>Địa chỉ</th><th>Công ty</th><th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="admin-orders">
+          <div class="panel-head"><h3>Quản lý đơn hàng</h3></div>
+          <p id="orders-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn / khách hàng</th><th>Sự kiện</th><th>Địa điểm</th><th>Khách</th>
+                  <th>Món &amp; gói</th><th>Tạm tính / giảm / tổng</th><th>Thanh toán</th><th>Trạng thái / thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="admin-bookings">
+          <div class="panel-head"><h3>Yêu cầu đặt tiệc từ bảng bookings</h3></div>
+          <p id="bookings-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Khách hàng</th><th>Sự kiện</th><th>Dịch vụ</th><th>Địa điểm</th>
+                  <th>Số khách</th><th>Tổng tiền</th><th>Ghi chú</th><th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="admin-categories">
+          <div class="panel-head"><h3>Quản lý danh mục sản phẩm</h3></div>
+          <form id="form-add-category" class="inline-form">
+            <label for="new-category-name">Tên danh mục
+              <input id="new-category-name" name="name" maxlength="150" required>
+            </label>
+            <label for="new-category-slug">Slug (chữ thường, số, dấu gạch ngang)
+              <input id="new-category-slug" name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="100" required>
+            </label>
+            <label for="new-category-order">Thứ tự hiển thị
+              <input id="new-category-order" name="sort_order" type="number" min="0" value="1">
+            </label>
+            <label for="new-category-description">Mô tả
+              <textarea id="new-category-description" name="description" maxlength="1000"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Thêm danh mục</button>
+          </form>
+          <p id="categories-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Tên danh mục</th><th>Slug</th><th>Thứ tự</th><th>Mô tả</th><th>Thao tác</th></tr>
+              </thead>
+              <tbody id="admin-categories-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="admin-services">
+          <div class="panel-head">
+            <h3>Sản phẩm / Thực đơn &amp; Gói dịch vụ</h3>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary" id="btn-open-service-drawer">+ Thêm sản phẩm / thực đơn</button>
+            </div>
+          </div>
+          <p id="services-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th><th>Danh mục</th><th>Badge</th>
+                  <th>Khách tối thiểu / Đặt trước</th><th>Giá từ</th><th>Gói &amp; Món</th><th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-services-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="admin-users">
+          <div class="panel-head">
+            <h3>Phân quyền &amp; quản lý tài khoản nội bộ</h3>
+            <button type="button" class="btn btn-primary" id="btn-open-user-drawer">+ Thêm user</button>
+          </div>
+          <p id="users-status" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Username</th><th>Email</th><th>Vai trò</th>
+                  <th>Trạng thái</th><th>Đăng nhập cuối</th><th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Drawer Thêm/Sửa Sản phẩm hoặc User (lưu trực tiếp qua js/admin.js -> DB) -->
+  <div class="tv-backdrop" id="tv-drawer-backdrop"></div>
+  <aside class="tv-drawer" id="tv-drawer" role="dialog" aria-modal="true" aria-labelledby="tv-drawer-title">
+    <div class="tv-drawer-head">
+      <h3 id="tv-drawer-title" style="margin:0;">Chỉnh sửa</h3>
+      <button type="button" class="btn btn-outline" id="tv-drawer-close">Đóng</button>
+    </div>
+    <div class="tv-drawer-body">
+      <form id="tv-drawer-form" class="drawer-form"></form>
+    </div>
+    <div class="tv-drawer-foot">
+      <button type="button" class="btn btn-outline" id="tv-drawer-cancel">Hủy</button>
+      <button type="submit" form="tv-drawer-form" class="btn btn-primary" id="tv-drawer-submit">Lưu thay đổi</button>
+    </div>
+  </aside>
+
+  <!-- Toast thông báo lưu / lỗi -->
+  <div id="tv-toast" class="tv-toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal chi tiết sản phẩm / thực đơn -->
+  <div id="tv-detail-backdrop" class="tv-detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="td-title">
+    <div id="tv-detail-modal" class="tv-detail-modal">
+      <div style="position:relative;aspect-ratio:16/7;background:#2a0b0e;">
+        <img id="td-banner" src="images/hero.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span id="td-badge" style="position:absolute;left:18px;top:18px;background:#e6b85c;color:#3b1417;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;display:none;"></span>
+        <button type="button" id="td-close" aria-label="Đóng"
+                style="position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:999px;border:0;background:#fff;color:#8b1e24;font-weight:700;cursor:pointer;">✕</button>
+      </div>
+      <div style="padding:24px;display:grid;gap:18px;">
+        <div>
+          <h2 id="td-title" style="margin:0;font-family:'Playfair Display',serif;color:#8b1e24;"></h2>
+          <p id="td-desc" style="margin:6px 0 0;color:#4b5563;"></p>
+        </div>
+        <div class="tv-detail-stats">
+          <div style="background:#fdf8f6;border:1px solid #f0e2dc;border-radius:12px;padding:14px;text-align:center;">
+            <strong id="td-min-guests" style="display:block;font-size:20px;color:#8b1e24;"></strong>
+            <small style="color:#6b7280;">Số lượng tối thiểu</small>
+          </div>
+          <div style="background:#fdf8f6;border:1px solid #f0e2dc;border-radius:12px;padding:14px;text-align:center;">
+            <strong id="td-lead-time" style="display:block;font-size:20px;color:#8b1e24;"></strong>
+            <small style="color:#6b7280;">Thời gian đặt trước</small>
+          </div>
+          <div style="background:#fdf8f6;border:1px solid #f0e2dc;border-radius:12px;padding:14px;text-align:center;">
+            <strong id="td-price-from" style="display:block;font-size:20px;color:#8b1e24;"></strong>
+            <small style="color:#6b7280;">Giá từ mỗi khách</small>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px;color:#8b1e24;font-size:17px;">Thực đơn tham khảo</h3>
+          <div id="td-menu-grid" class="tv-detail-menu"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px;color:#8b1e24;font-size:17px;">Lựa chọn gói dịch vụ</h3>
+          <div id="td-packages-grid" class="tv-detail-pkgs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const navButtons = document.querySelectorAll(".tv-nav-btn");
+      const panels = document.querySelectorAll(".admin-panel");
+      const titleEl = document.getElementById("tv-active-title");
+      const searchInput = document.getElementById("admin-search");
+      const detailBackdrop = document.getElementById("tv-detail-backdrop");
+      const drawer = document.getElementById("tv-drawer");
+      const backdrop = document.getElementById("tv-drawer-backdrop");
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.panel;
+          navButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          panels.forEach((p) => p.classList.toggle("is-active", p.id === targetId));
+          const heading = document.querySelector(`#${targetId} .panel-head h3`);
+          if (heading && titleEl) titleEl.textContent = heading.textContent;
+          if (searchInput) searchInput.dispatchEvent(new Event("input"));
+        });
+      });
+
+      searchInput?.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        const activePanel = document.querySelector(".admin-panel.is-active");
+        activePanel?.querySelectorAll("tbody tr").forEach((tr) => {
+          tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+      });
+
+      detailBackdrop?.addEventListener("click", (e) => {
+        if (e.target === detailBackdrop) detailBackdrop.style.display = "none";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (detailBackdrop && detailBackdrop.style.display === "block") {
+          detailBackdrop.style.display = "none";
+          return;
+        }
+        if (drawer?.classList.contains("is-open")) {
+          document.getElementById("tv-drawer-close")?.click();
+          backdrop?.classList.remove("is-open");
+        }
+      });
+    })();
+  </script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

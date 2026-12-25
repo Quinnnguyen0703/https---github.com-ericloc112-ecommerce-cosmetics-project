@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chi tiết gói dịch vụ tiệc TEAVENTO.">
+  <base href="../../">
+  <title>Chi tiết gói tiệc | TEAVENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .detail-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 24px; }
+    .main-img-box { width: 100%; height: 360px; border-radius: 14px; overflow: hidden; border: 1px solid #e5e7eb; }
+    .main-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 768px) {
+      .detail-wrapper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo"><i class="fa-solid fa-mug-hot"></i><div><h1>TEAVENTO</h1><span>ELEVATE EVERY EVENT</span></div></a>
+      <nav class="navigation" id="navigation">
+        <a href="index.html">Trang chủ</a>
+        <a href="pages/about/index.html">Giới thiệu</a>
+        <a href="pages/services/index.html">Dịch vụ</a>
+        <a href="pages/products/index.html">Danh mục</a>
+        <a href="pages/booking/index.html">Đặt tiệc</a>
+      </nav>
+      <div class="header-actions">
+        <a href="pages/booking/index.html" class="btn btn-primary">Đặt tiệc ngay</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <p><a href="pages/products/index.html" style="color:#8b1e24;">← Quay lại danh mục dịch vụ</a></p>
+
+      <p id="service-detail-status" role="status" aria-live="polite">Đang tải dịch vụ...</p>
+
+      <div id="service-detail-content" hidden>
+        <div class="detail-wrapper">
+          <div class="main-img-box">
+            <img id="main-gallery-img" alt="Ảnh dịch vụ" hidden>
+            <div id="main-gallery-placeholder" style="height:100%;display:flex;align-items:center;justify-content:center;color:#6b7280;">
+              Dịch vụ chưa có hình ảnh
+            </div>
+          </div>
+
+          <div>
+            <span class="section-label" id="detail-category"></span>
+            <span id="detail-featured" hidden style="margin-left:8px;color:#b45309;font-size:13px;font-weight:600;">Gói nổi bật</span>
+            <h2 id="detail-title" style="font-size:32px;margin:8px 0;"></h2>
+            <p id="detail-desc" style="color:#4b5563;line-height:1.6;margin-bottom:16px;"></p>
+
+            <div style="background:#fdf8f6;padding:16px;border-radius:10px;border:1px solid #f3e8e2;">
+              <div id="detail-unit-price" style="font-size:24px;font-weight:700;color:#8b1e24;"></div>
+              <div id="detail-min-guests" style="font-size:14px;color:#6b7280;margin-top:4px;"></div>
+            </div>
+
+            <button type="button" id="btn-book-now" class="btn btn-primary" style="width:100%;padding:14px;font-size:16px;margin-top:20px;">
+              Đặt gói tiệc này ngay
+            </button>
+          </div>
+        </div>
+
+        <section id="related-services-section" style="margin-top:48px;" hidden>
+          <h3 style="margin-bottom:20px;">Các gói tiệc liên quan khác</h3>
+          <div class="service-grid" id="related-services-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>© 2027 TEAVENTO. All rights reserved.</p>
+      <a href="index.html">Về trang chủ</a>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/service-detail.js" defer></script>
+</body>
+</html>

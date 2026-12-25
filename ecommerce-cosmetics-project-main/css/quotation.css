@@ -1,0 +1,433 @@
+/* ==========================================
+   TEAVENTO - SMART QUOTATION & SHIPPING FEE
+   (Module Báo giá mở rộng - Không ghi đè style.css)
+   ========================================== */
+
+/* 1. Khối chọn Quận & Dịch vụ bổ sung trong Form đặt tiệc */
+.tv-quote-addons-box {
+    grid-column: 1 / -1;
+    background: #fff8ec;
+    border: 1px solid #e4d4b5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 6px;
+}
+
+.tv-quote-addons-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #d4af37;
+}
+
+.tv-quote-addons-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #850d1c;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tv-quote-addons-header h4 i {
+    color: #b99736;
+}
+
+.tv-store-origin {
+    font-size: 12px;
+    color: #78643e;
+    background: #ffffff;
+    border: 1px solid #e4d4b5;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* Chọn Quận giao hàng */
+.tv-district-row {
+    margin-bottom: 18px;
+}
+
+.tv-district-row label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #850d1c;
+    margin-bottom: 8px;
+}
+
+.tv-district-select-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.tv-district-select-wrap select {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 14px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tv-shipping-pill {
+    padding: 10px 16px;
+    background: #850d1c;
+    color: #ffe4a1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Danh sách dịch vụ bổ sung có nút +/- */
+.tv-addon-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.tv-addon-card {
+    background: #ffffff;
+    border: 1px solid #e8dcc8;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.tv-addon-card.active {
+    border-color: #850d1c;
+    background: #fffdf9;
+}
+
+.tv-addon-info h5 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 3px;
+}
+
+.tv-addon-info p {
+    font-size: 12px;
+    color: #850d1c;
+    font-weight: 600;
+    margin: 0;
+}
+
+.tv-addon-info small {
+    display: block;
+    font-size: 11px;
+    color: #777777;
+    margin-top: 2px;
+}
+
+.tv-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.tv-qty-stepper button {
+    width: 30px;
+    height: 32px;
+    border: none;
+    background: #fff8ec;
+    color: #850d1c;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tv-qty-stepper button:hover {
+    background: #850d1c;
+    color: #ffffff;
+}
+
+.tv-qty-stepper input {
+    width: 38px;
+    height: 32px;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #333333;
+    background: #ffffff;
+    padding: 0 !important;
+}
+
+/* Tùy chọn VAT 8% */
+.tv-vat-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e4d4b5;
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.tv-vat-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    cursor: pointer;
+}
+
+.tv-vat-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #850d1c;
+    cursor: pointer;
+}
+
+.tv-vat-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #850d1c;
+    background: #fff0cf;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* 2. Bổ sung hiển thị bên khung Chi phí dự kiến (Aside Summary) */
+.tv-summary-extra-rows {
+    margin-top: 4px;
+}
+
+.tv-summary-extra-rows .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eadbc1;
+    font-size: 14px;
+}
+
+.tv-summary-extra-rows .summary-row span {
+    color: #555555;
+}
+
+.tv-summary-extra-rows .summary-row strong {
+    color: #850d1c;
+    font-weight: 700;
+}
+
+.tv-hotline-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-left: 3px solid #850d1c;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #444444;
+}
+
+.tv-hotline-note a {
+    color: #850d1c;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.tv-export-quote-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 18px;
+    background: linear-gradient(135deg, #ffe29a, #d4af37);
+    color: #590811;
+    border: 1px solid #b99736;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tv-export-quote-btn:hover {
+    background: #ffe8a3;
+    transform: translateY(-2px);
+}
+
+/* 3. Modal Phiếu Báo Giá Chuyên Nghiệp */
+.tv-quote-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.tv-quote-modal-backdrop[hidden] {
+    display: none !important;
+}
+
+.tv-quote-sheet {
+    background: #ffffff;
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.tv-quote-sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #850d1c;
+    margin-bottom: 20px;
+}
+
+.tv-quote-brand h2 {
+    color: #850d1c;
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.tv-quote-brand p {
+    font-size: 12px;
+    color: #777777;
+    margin: 0;
+}
+
+.tv-quote-meta {
+    text-align: right;
+    font-size: 13px;
+    color: #444444;
+}
+
+.tv-quote-customer-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    background: #fff8ec;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+}
+
+.tv-quote-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.tv-quote-table th {
+    background: #850d1c;
+    color: #ffe4a1;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.tv-quote-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eadbc1;
+}
+
+.tv-quote-table td.num,
+.tv-quote-table th.num {
+    text-align: right;
+}
+
+.tv-quote-totals {
+    margin-left: auto;
+    max-width: 340px;
+    font-size: 14px;
+}
+
+.tv-quote-totals div {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px dashed #e4d4b5;
+}
+
+.tv-quote-totals div.grand {
+    border-bottom: none;
+    border-top: 2px solid #850d1c;
+    margin-top: 6px;
+    padding-top: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #850d1c;
+}
+
+.tv-quote-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .tv-addon-list {
+        grid-template-columns: 1fr;
+    }
+
+    .tv-quote-customer-info {
+        grid-template-columns: 1fr;
+    }
+
+    .tv-quote-sheet {
+        padding: 20px;
+    }
+}
+
+/* Định dạng khi bấm In / Lưu PDF */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #tvQuoteModalBackdrop,
+    #tvQuoteModalBackdrop * {
+        visibility: visible;
+    }
+    #tvQuoteModalBackdrop {
+        position: static;
+        background: #ffffff;
+        padding: 0;
+    }
+    .tv-quote-sheet {
+        box-shadow: none;
+        max-height: none;
+        padding: 0;
+    }
+    .tv-quote-actions {
+        display: none !important;
+    }
+}

@@ -1,0 +1,4363 @@
+
+/* ========================================
+   TEAVENTO - WEBSITE STYLESHEET
+   ======================================== */
+
+/* 01. VARIABLES */
+
+:root {
+    --primary: #850D1C;
+    --primary-dark: #590811;
+    --secondary: #D4AF37;
+    --gold-light: #FFE4A1;
+    --background: #FFF8EC;
+    --white: #FFFFFF;
+    --red: #7a222a;
+    --text: #333333;
+    --muted: #777777;
+    --border: #E8DCC8;
+    --success: #198754;
+    --danger: #DC3545;
+    --shadow: 0 8px 30px rgba(89, 8, 17, 0.08);
+    --radius: 12px;
+    --transition: 0.3s ease;
+
+}
+/* 02. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.3;
+}
+
+h1, h2 {
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: 92%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-label {
+    display: inline-block;
+    color: #8B7345;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    color: var(--primary);
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 18px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* 03. BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-gold {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--red);
+    border-color: var(--white);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.btn-secondary {
+    background: var(--background);
+    color: var(--primary);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--secondary);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn-danger:hover {
+    background: #BB2D3B;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* 04. TOP BAR */
+
+.top-bar {
+    background: var(--primary-dark);
+    color: var(--white);
+    font-size: 12px;
+    padding: 8px 0;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-bar i {
+    color: var(--secondary);
+    margin-right: 5px;
+}
+
+/* 05. HEADER */
+
+.header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 88px;
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo > i {
+    font-size: 36px;
+    color: var(--secondary);
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 29px;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    color: #8B7345;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.navigation a {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    position: relative;
+    transition: var(--transition);
+}
+
+.navigation a:hover {
+    color: #8B7345;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary);
+    transition: var(--transition);
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-actions .btn {
+    white-space: nowrap;
+}
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.language-switch button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px;
+}
+
+.language-switch button:hover,
+.language-switch button.active {
+    color: #8B7345;
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 25px;
+    line-height: 1;
+}
+
+.menu-toggle i {
+    display: block;
+    line-height: 1;
+}
+
+.menu-toggle:hover {
+    background: rgba(133, 13, 28, 0.08);
+}
+
+/* 06. HERO BANNER */
+
+.hero {
+    position: relative;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    background-color: #850D1C;
+    background-image: url("../images/tet-banner.jpg");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(6, 39, 34, 0.94),
+        rgba(6, 39, 34, 0.65),
+        rgba(6, 39, 34, 0.20)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: #FFF5DF;
+    padding: 80px 0;
+    width: 100%;
+}
+
+.hero-subtitle {
+    display: inline-block;
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-size: clamp(36px, 4vw, 60px);
+    max-width: 650px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: #FFE4A1;
+    font-weight: 700;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #EEEEEE;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* 07. ABOUT */
+
+.about {
+    background: var(--white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+    background: var(--background);
+    border-radius: var(--radius);
+}
+
+.about-image img {
+    height: 420px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.about-content p {
+    color: #666666;
+    margin-bottom: 20px;
+}
+
+.about-content .btn {
+    margin-top: 10px;
+}
+
+/* 08. SERVICES */
+
+.services {
+    background: var(--background);
+}
+
+.service-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 15px;
+}
+
+.search-box i {
+    color: var(--muted);
+    margin-right: 12px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 14px 0;
+    outline: none;
+}
+
+.search-box:focus-within {
+    border-color: var(--secondary);
+}
+
+.service-filters select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.service-image {
+    position: relative;
+    overflow: hidden;
+    background: #E7E3D9;
+}
+
+.service-card img {
+    height: 245px;
+    transition: 0.5s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.05);
+}
+
+.service-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.service-content,
+.service-card-content {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: var(--primary);
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.service-description,
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.service-price {
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.service-minimum,
+.service-guests {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.service-actions,
+.service-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.service-actions .btn,
+.service-buttons .btn {
+    flex: 1;
+    padding: 11px 12px;
+}
+
+.no-results {
+    text-align: center;
+    color: var(--muted);
+    padding: 50px 15px;
+}
+
+/* 09. BENEFITS */
+
+.benefits {
+    background: var(--white);
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.benefit-card {
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.benefit-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-4px);
+}
+
+.benefit-card i {
+    font-size: 36px;
+    color: var(--secondary);
+    margin-bottom: 22px;
+}
+
+.benefit-card h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 10. BOOKING PROCESS */
+
+.booking-process {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.booking-process .section-label {
+    color: var(--gold-light);
+}
+
+.booking-process .section-heading h2 {
+    color: var(--white);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.process-step {
+    position: relative;
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+}
+
+.step-number {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 28px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.process-step i {
+    color: var(--gold-light);
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.process-step h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.process-step p {
+    color: #D7E1DF;
+    font-size: 13px;
+}
+
+/* 11. BOOKING FORM */
+
+.booking {
+    background: var(--background);
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+.booking-form,
+.contact-form {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 35px;
+    box-shadow: var(--shadow);
+}
+
+.booking-form h3,
+.contact-form h3 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.booking-form h3 i {
+    color: var(--secondary);
+    margin-right: 8px;
+}
+
+.booking-form h3:not(:first-child) {
+    margin-top: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #FAFAFA;
+    color: var(--text);
+    outline: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(178, 154, 105, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.demo-notice {
+    font-size: 12px;
+    color: #78643E;
+    background: #FFF8E8;
+    border-left: 3px solid var(--secondary);
+    padding: 12px;
+    margin: 25px 0 20px;
+}
+
+/* 12. BOOKING SUMMARY */
+
+.booking-summary {
+    position: sticky;
+    top: 115px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.booking-summary h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: var(--gold-light);
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.summary-row span {
+    color: #D7E1DF;
+}
+
+.summary-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.booking-summary hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    margin: 25px 0;
+}
+
+.summary-total {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.summary-total span {
+    font-size: 15px;
+}
+
+.summary-total strong {
+    color: var(--gold-light);
+    font-size: clamp(26px, 3vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+.summary-note {
+    color: #D7E1DF;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* 13. BOOKING HISTORY */
+
+.history {
+    background: var(--white);
+}
+
+.booking-history {
+    display: grid;
+    gap: 20px;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--background);
+    border: 1px dashed var(--secondary);
+    border-radius: var(--radius);
+}
+
+.empty-history i {
+    color: var(--secondary);
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.empty-history p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.history-card,
+.booking-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--secondary);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.history-card h3,
+.booking-card h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.history-card p,
+.booking-card p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.history-actions,
+.booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending,
+.status-saved {
+    background: #E7F4EC;
+    color: #198754;
+}
+
+.status-cancelled {
+    background: #FDE8E8;
+    color: #B02A37;
+}
+
+/* 14. CONTACT */
+
+.contact {
+    background: var(--background);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-information {
+    background: var(--primary);
+    color: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+}
+
+.contact-information h3 {
+    color: var(--gold-light);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.contact-information > p {
+    color: #D7E1DF;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item i {
+    color: var(--gold-light);
+    font-size: 19px;
+    width: 25px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+#contactStatus {
+    color: var(--success);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* 15. FOOTER */
+
+.footer {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 40px;
+    padding-top: 65px;
+    padding-bottom: 50px;
+}
+
+.footer-brand h2 {
+    color: var(--gold-light);
+    font-size: 34px;
+    letter-spacing: 2px;
+}
+
+.footer-brand span {
+    color: var(--secondary);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.footer-brand p {
+    color: #C3D1CF;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.footer h3 {
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    display: block;
+    color: #C3D1CF;
+    font-size: 13px;
+    margin-bottom: 12px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+    padding-left: 5px;
+}
+
+.footer-contact p {
+    color: #C3D1CF;
+    font-size: 13px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 22px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    color: #B8C8C5;
+}
+
+/* 16. MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    width: min(760px, 92%);
+    max-height: 88vh;
+    margin: auto;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-content {
+    position: relative;
+    padding: 35px;
+    overflow-wrap: anywhere;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 20px;
+    z-index: 2;
+}
+
+.modal-close:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.modal h2 {
+    color: var(--primary);
+    font-size: 29px;
+    margin: 15px 0 25px;
+}
+
+.modal h3 {
+    color: var(--primary);
+    margin: 20px 0 12px;
+}
+
+.modal img {
+    height: 300px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.modal p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.modal ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.package-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    background: var(--background);
+}
+
+.package-card h4 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.package-price {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.detail-row strong {
+    text-align: right;
+}
+
+/* 17. FLOATING BUTTONS */
+
+.floating-contact {
+    position: fixed;
+    right: 20px;
+    bottom: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 900;
+}
+
+.floating-contact a,
+.back-to-top {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--secondary);
+    border-radius: 50%;
+    font-size: 19px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.floating-contact a:hover,
+.back-to-top:hover {
+    background: var(--secondary);
+    color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.back-to-top.show,
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 18. TOAST NOTIFICATION */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translate(-50%, 20px);
+    background: var(--primary);
+    color: var(--white);
+    padding: 16px 24px;
+    border-radius: 8px;
+    max-width: 90%;
+    width: max-content;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.toast.error {
+    background: var(--danger);
+}
+
+.toast.success {
+    background: var(--success);
+}
+
+/* ========================================
+   19. RESPONSIVE DESIGN
+   ======================================== */
+
+/* SMALL DESKTOP */
+
+@media (max-width: 1350px) {
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: auto;
+        right: 0;
+        width: min(340px, 90vw);
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+        padding: 18px 22px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        border: 1px solid var(--border);
+        border-radius: 0 0 12px 12px;
+        z-index: 1001;
+    }
+
+    .navigation.active,
+    .navigation.open {
+        display: flex;
+    }
+
+    .navigation a {
+        display: block;
+        width: 100%;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .navigation a::after {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .header-actions .btn {
+        padding: 10px 14px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .header-content {
+        min-height: 78px;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefit-grid,
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary {
+        position: static;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .top-bar-content {
+        justify-content: center;
+    }
+
+    .top-bar-content span:last-child {
+        display: none;
+    }
+
+    .header-content {
+        min-height: 72px;
+        gap: 10px;
+    }
+
+    .logo {
+        gap: 7px;
+    }
+
+    .logo > i {
+        font-size: 26px;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    .logo span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .header-actions > .btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: 480px;
+        background-position: center;
+    }
+
+    .hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(100, 5, 15, 0.95) 0%,
+        rgba(100, 5, 15, 0.75) 35%,
+        rgba(100, 5, 15, 0.15) 65%,
+        rgba(100, 5, 15, 0) 100%
+    );
+}
+
+    .hero-content {
+        text-align: center;
+        padding: 65px 0;
+    }
+
+    .hero-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-buttons .btn {
+        font-size: 12px;
+        padding: 12px 16px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 280px;
+    }
+
+    .service-filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .search-box {
+        grid-column: 1 / -1;
+    }
+
+    .service-filters select {
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+    .service-grid {
+        gap: 15px;
+    }
+
+    .service-card img {
+        height: 170px;
+    }
+
+    .service-content,
+    .service-card-content {
+        padding: 15px;
+    }
+
+    .service-card h3 {
+        font-size: 20px;
+    }
+
+    .service-card p {
+        font-size: 12px;
+    }
+
+    .service-price {
+        font-size: 16px;
+    }
+
+    .service-actions,
+    .service-buttons {
+        flex-direction: column;
+    }
+
+    .service-actions .btn,
+    .service-buttons .btn {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    .benefit-grid,
+    .process-grid {
+        gap: 15px;
+    }
+
+    .benefit-card,
+    .process-step {
+        padding: 25px 12px;
+    }
+
+    .benefit-card h3,
+    .process-step h3 {
+        font-size: 15px;
+    }
+
+    .booking-form,
+    .contact-form {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .booking-summary {
+        padding: 25px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-information {
+        padding: 25px;
+    }
+
+    .footer-grid {
+        gap: 30px;
+        padding-top: 45px;
+        padding-bottom: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+
+    .modal img {
+        height: 220px;
+    }
+
+    .modal h2 {
+        font-size: 24px;
+    }
+
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-actions .btn {
+        flex: 1;
+    }
+
+    .floating-contact {
+        right: 10px;
+        bottom: 75px;
+    }
+
+    .floating-contact a,
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .back-to-top {
+        right: 10px;
+        bottom: 20px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+    .logo h1 {
+        font-size: 19px;
+    }
+
+    .logo > i {
+        font-size: 23px;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card img {
+        height: 220px;
+    }
+
+    .service-actions,
+    .service-buttons {
+        flex-direction: row;
+    }
+
+    .benefit-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* ===== LOGIN BUTTON ===== */
+
+.header-actions .btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: #ffffff;
+    color: #0c3931;
+    border: 1.5px solid #0c3931;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.header-actions .btn-login:hover {
+    background: #0c3931;
+    color: #ffffff;
+}
+
+.header-actions .btn-login i {
+    font-size: 17px;
+}
+
+/* ===== LOGIN BUTTON ===== */
+
+.header-actions .btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: #ffffff;
+    color: #0c3931;
+    border: 1.5px solid #0c3931;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.header-actions .btn-login:hover {
+    background: #0c3931;
+    color: #ffffff;
+}
+
+.header-actions .btn-login i {
+    font-size: 17px;
+}
+
+/* Responsive login button */
+
+@media (max-width: 768px) {
+    /* ===== LOGIN BUTTON ===== */
+
+.header-actions .btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: #ffffff;
+    color: #0c3931;
+    border: 1.5px solid #0c3931;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.header-actions .btn-login:hover {
+    background: #0c3931;
+    color: #ffffff;
+}
+
+.btn-login span {
+        display: none;
+    }
+}
+.header-actions .btn-login {
+    width: auto;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.header-actions .btn-login span {
+    display: inline;
+}
+/* =========================
+   LOGIN MODAL
+========================= */
+
+.login-modal[hidden] {
+    display: none !important;
+}
+
+.login-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.login-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    color: #0c3931;
+    cursor: pointer;
+}
+
+.login-brand {
+    margin-bottom: 25px;
+}
+
+.login-brand i {
+    font-size: 42px;
+    color: #b39b65;
+    margin-bottom: 10px;
+}
+
+.login-brand h2 {
+    color: #0c3931;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+.login-brand p {
+    color: #b39b65;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.login-box > h2 {
+    color: #0c3931;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.login-box > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+#loginForm {
+    text-align: left;
+}
+
+#loginForm label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0c3931;
+    margin-bottom: 8px;
+}
+
+#loginForm input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+#loginForm input:focus {
+    border-color: #0c3931;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 15px;
+    background: #0c3931;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background: #175448;
+}
+
+.login-register {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #666666;
+}
+
+.login-register a {
+    color: #a58d55;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}
+/* FIX LOGIN MODAL SIZE */
+
+.login-modal {
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.login-box {
+    box-sizing: border-box;
+    max-width: 420px;
+    max-height: calc(100dvh - 40px);
+    padding: 24px 30px;
+    border-radius: 16px;
+}
+
+.login-brand {
+    margin-bottom: 15px;
+}
+
+.login-brand i {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.login-brand h2 {
+    font-size: 26px;
+    margin: 0;
+}
+
+.login-brand p {
+    font-size: 10px;
+    margin: 5px 0;
+}
+
+.login-box > h2 {
+    font-size: 22px;
+    margin: 0 0 5px;
+}
+
+.login-box > p {
+    margin-bottom: 18px;
+}
+
+#loginForm input {
+    padding: 11px 14px;
+    margin-bottom: 14px;
+}
+
+.login-submit {
+    padding: 12px;
+}
+
+.login-register {
+    margin-top: 15px;
+}
+
+.login-close {
+    top: 8px;
+    right: 15px;
+    line-height: 1;
+}
+/* REGISTER FORM */
+
+#registerForm {
+    text-align: left;
+}
+
+#registerForm label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0c3931;
+    margin-bottom: 6px;
+}
+
+#registerForm input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+#registerForm input:focus {
+    border-color: #0c3931;
+}
+/* FIX REGISTER MODAL SIZE */
+
+#registerModal .login-box {
+    max-width: 440px;
+    padding: 22px 28px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+}
+
+#registerModal .login-brand {
+    margin-bottom: 10px;
+}
+
+#registerModal .login-brand i {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+#registerModal .login-brand h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+#registerModal .login-brand p {
+    font-size: 9px;
+    margin: 4px 0;
+}
+
+#registerModal .login-box > h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+#registerModal .login-box > p {
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+#registerForm label {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+#registerForm input {
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+#registerModal .login-submit {
+    padding: 11px;
+    font-size: 14px;
+}
+
+#registerModal .login-register {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* =================================
+   CUSTOMER FEEDBACK
+================================= */
+
+.feedback-section {
+    padding: 90px 0;
+    background: #f8f7f2;
+}
+
+.feedback-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.feedback-subtitle {
+    color: #b49a58;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.feedback-heading h2 {
+    color: #0c3931;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.feedback-heading p {
+    color: #777;
+    font-size: 16px;
+}
+
+.feedback-heading small {
+    display: block;
+    margin-top: 8px;
+    color: #777;
+}
+
+/* Feedback Slider */
+
+.feedback-slider {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 10px 4px 25px;
+}
+
+.feedback-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* Feedback Card */
+
+.feedback-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 280px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 20px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease;
+}
+
+.feedback-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feedback-stars {
+    color: #d4a437;
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.feedback-card p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+/* Customer Information */
+
+.feedback-customer {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.feedback-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #0c3931;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.feedback-customer h4 {
+    color: #0c3931;
+    font-size: 16px;
+    margin: 0 0 4px;
+}
+
+.feedback-customer span {
+    color: #777;
+    font-size: 13px;
+}
+
+/* Slider Controls */
+
+.feedback-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.feedback-controls button {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #0c3931;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0c3931;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.feedback-controls button:hover {
+    background: #0c3931;
+    color: #ffffff;
+}
+
+.feedback-action {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.feedback-action button {
+    padding: 14px 28px;
+    border-radius: 8px;
+}
+
+/* Responsive - Tablet */
+
+@media (max-width: 1024px) {
+    .feedback-card {
+        flex: 0 0 calc((100% - 24px) / 2);
+    }
+
+    .feedback-heading h2 {
+        font-size: 32px;
+    }
+}
+
+/* Responsive - Mobile */
+
+@media (max-width: 600px) {
+    .feedback-section {
+        padding: 50px 0;
+    }
+
+    .feedback-card {
+        flex: 0 0 100%;
+        padding: 24px;
+    }
+
+    .feedback-heading h2 {
+        font-size: 26px;
+    }
+
+    .feedback-subtitle {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+}
+
+/* =================================
+   CUSTOMER FEEDBACK MODAL
+================================= */
+
+.feedback-modal[hidden] {
+    display: none !important;
+}
+
+.feedback-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.feedback-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.feedback-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #0c3931;
+    cursor: pointer;
+}
+
+/* Logo */
+
+.feedback-modal-logo {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.feedback-modal-logo i {
+    color: #b49a58;
+    font-size: 32px;
+}
+
+.feedback-modal-logo h2 {
+    color: #0c3931;
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+.feedback-modal-logo span {
+    color: #b49a58;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.feedback-modal-content h3 {
+    text-align: center;
+    color: #0c3931;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.feedback-modal-description {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Form */
+
+#feedbackForm label {
+    display: block;
+    color: #0c3931;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 12px 0 7px;
+}
+
+#feedbackForm input:not([type="hidden"]),
+#feedbackForm textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#feedbackForm input:focus,
+#feedbackForm textarea:focus {
+    border-color: #0c3931;
+}
+
+#feedbackForm textarea {
+    resize: vertical;
+}
+
+/* Rating Stars */
+
+.feedback-rating {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.feedback-rating button {
+    background: transparent;
+    border: none;
+    font-size: 34px;
+    color: #cccccc;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s;
+}
+
+.feedback-rating button.active,
+.feedback-rating button:hover {
+    color: #d4a437;
+}
+
+.rating-text {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin: 5px 0 12px;
+}
+
+/* Submit Button */
+
+.feedback-submit {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    background: #0c3931;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.feedback-submit:hover {
+    background: #155449;
+}
+
+@media (max-width: 600px) {
+    .feedback-modal-content {
+        padding: 20px;
+    }
+
+    .feedback-modal-content h3 {
+        font-size: 23px;
+    }
+}
+/* Thu gọn cửa sổ đánh giá */
+
+#feedbackModal {
+    padding: 15px;
+}
+
+#feedbackModal .login-box {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px 28px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+#feedbackModal h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+#feedbackModal input,
+#feedbackModal textarea {
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#feedbackModal textarea {
+    min-height: 80px;
+}
+
+#feedbackModal label {
+    font-size: 14px;
+}
+
+#feedbackModal .login-submit {
+    padding: 12px;
+    font-size: 15px;
+}
+/* Hiệu ứng chọn sao đánh giá */
+
+#feedbackRating button {
+    background: transparent;
+    border: none;
+    color: #cccccc;
+    font-size: 36px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#feedbackRating button.active {
+    color: #d4a63e;
+}
+
+#feedbackRating button:hover {
+    color: #d4a63e;
+    transform: scale(1.15);
+}
+
+#ratingText {
+    text-align: center;
+    font-size: 14px;
+    color: #777777;
+    margin-top: 8px;
+}
+/* Đánh giá mới của khách hàng */
+
+.customer-feedback .feedback-stars {
+    color: #d4a63e;
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.customer-feedback .feedback-content {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
+}
+
+.customer-feedback .feedback-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.customer-feedback .feedback-avatar {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #0c3931;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.customer-feedback .feedback-user h4 {
+    color: #0c3931;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.customer-feedback .feedback-user span {
+    color: #777777;
+    font-size: 14px;
+}
+/* TET 2027 - HERO BANNER */
+
+.hero-content p {
+    max-width: 580px;
+    color: #FFF5DF;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hero .btn-gold {
+    background: linear-gradient(135deg, #FFE08A, #D4AF37);
+    color: #780D19;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.hero .btn-gold:hover {
+    background: #FFE8A3;
+}
+
+.hero .btn-outline {
+    border: 1px solid #E9C76B;
+    color: #FFE4A1;
+    border-radius: 30px;
+}
+
+.hero .btn-outline:hover {
+    background: #D4AF37;
+    color: #780D19;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 500px;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding: 60px 0;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-overlay {
+        background: rgba(100, 5, 15, 0.78);
+    }
+}
+/* TEAVENTO TET 2027 - HERO UPDATE */
+
+.hero {
+    background-color: #850D1C;
+    background-image: url("../images/tet-banner.jpg");
+    background-position: center right;
+    background-size: cover;
+}
+
+.hero .hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(100, 5, 15, 0.95) 0%,
+        rgba(100, 5, 15, 0.65) 35%,
+        rgba(100, 5, 15, 0) 70%
+    );
+}
+
+.hero .hero-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.hero .hero-content h2 {
+    max-width: 600px;
+    font-size: clamp(36px, 4vw, 58px);
+    color: #FFE4A1;
+}
+
+.hero .hero-content p {
+    max-width: 530px;
+}
+
+@media (max-width: 768px) {
+    .hero .hero-content {
+        padding: 50px 6%;
+    }
+
+    .hero .hero-content h2 {
+        font-size: 34px;
+    }
+
+    .hero .hero-overlay {
+        background: rgba(100, 5, 15, 0.78);
+    }
+}
+/* TET 2027 - BANNER LAYOUT */
+
+.hero {
+    min-height: 520px;
+    background-color: #850D1C;
+    background-size: auto 100%;
+    background-position: right center;
+    background-repeat: no-repeat;
+}
+
+.hero .hero-overlay {
+    background: linear-gradient(
+        90deg,
+        #750A16 0%,
+        #850D1C 25%,
+        rgba(133, 13, 28, 0.95) 35%,
+        rgba(133, 13, 28, 0.5) 48%,
+        rgba(133, 13, 28, 0) 65%
+    );
+}
+
+.hero .hero-content {
+    padding: 65px 5%;
+}
+
+.hero .hero-content h2 {
+    max-width: 520px;
+    font-size: clamp(32px, 3.5vw, 52px);
+    line-height: 1.25;
+}
+
+.hero .hero-content p {
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 500px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero .hero-overlay {
+        background: rgba(100, 5, 15, 0.8);
+    }
+
+    .hero .hero-content {
+        padding: 50px 6%;
+    }
+
+    .hero .hero-content h2 {
+        font-size: 34px;
+    }
+}   
+/* TET 2027 - SMOOTH BANNER */
+
+.hero .hero-overlay {
+    background: linear-gradient(
+        90deg,
+        #850D1C 0%,
+        #850D1C 44%,
+        rgba(133, 13, 28, 0.85) 47%,
+        rgba(133, 13, 28, 0.35) 53%,
+        transparent 60%
+    );
+}
+
+@media (max-width: 768px) {
+    .hero .hero-overlay {
+        background: rgba(100, 5, 15, 0.8);
+    }
+}
+/* TET 2027 - FALLING FLOWERS */
+
+.tet-flowers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tet-flower {
+    position: absolute;
+    top: -40px;
+    color: #FFD34F;
+    opacity: 0.8;
+    animation: tetFlowerFall linear infinite;
+}
+
+@keyframes tetFlowerFall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tet-flowers {
+        display: none;
+    }
+}
+/* ==============================
+   TET 2027 - SERVICE CARD
+================================ */
+
+.service-card {
+    border: 1px solid #eadbc1;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(128, 13, 30, 0.15);
+}
+
+.service-badge {
+    background: linear-gradient(135deg, #ffe39a, #d4af37);
+    color: #800d1e;
+    font-weight: 700;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+
+.service-minimum,
+.service-leadtime {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #777777;
+    margin-bottom: 10px;
+}
+
+.service-minimum i,
+.service-leadtime i {
+    color: #b58b36;
+    width: 18px;
+}
+
+.service-price {
+    color: #8b1024;
+    font-size: 24px;
+    font-weight: 700;
+    border-top: 1px solid #eee3d2;
+    padding-top: 15px;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.service-actions .btn {
+    border-radius: 8px;
+}
+/* ==============================
+   TET 2027 - CATEGORY TABS
+================================ */
+
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.category-tab {
+    padding: 13px 24px;
+    border: 1px solid #e4d4b5;
+    border-radius: 50px;
+    background: #ffffff;
+    color: #850d23;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-tab:hover {
+    background: #fff0cf;
+    border-color: #d4af37;
+}
+
+.category-tab.active {
+    background: #850d23;
+    color: #ffffff;
+    border-color: #850d23;
+    box-shadow: 0 4px 12px rgba(133, 13, 35, 0.15);
+}
+
+@media (max-width: 768px) {
+    .category-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 12px;
+    }
+
+    .category-tab {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+/* Hide old category dropdown */
+
+#categoryFilter {
+    display: none;
+}
+
+.service-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .service-filters {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==============================
+   TET 2027 - SERVICE DETAIL
+================================ */
+
+.tet-detail-heading {
+    color: #850d23;
+    font-size: 24px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.tet-detail-heading i {
+    color: #b99736;
+    margin-right: 8px;
+}
+
+.tet-menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 30px;
+}
+
+.tet-menu-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: #fcf7eb;
+    border: 1px solid #eee2ca;
+    border-radius: 10px;
+}
+
+.tet-menu-list li i {
+    color: #b99736;
+}
+
+.tet-package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.tet-package-grid .package-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 16px 20px;
+    background: #ffffff;
+    border: 1px solid #e4d4b5;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.tet-package-grid .package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(133, 13, 35, 0.12);
+}
+
+.tet-package-grid .package-card h4 {
+    color: #850d23;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.tet-package-grid .package-price {
+    color: #850d23;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.package-unit {
+    color: #777777;
+    font-size: 14px;
+}
+
+.package-description {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 15px 0 20px;
+    flex: 1;
+}
+
+.tet-package-grid .featured-package {
+    background: linear-gradient(145deg, #850d23, #580812);
+    border: 2px solid #d4af37;
+    color: #ffffff;
+}
+
+.tet-package-grid .featured-package h4,
+.tet-package-grid .featured-package .package-price {
+    color: #ffe29a;
+}
+
+.featured-package .package-unit,
+.featured-package .package-description {
+    color: #ffffff;
+}
+
+.package-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ffe29a, #d4af37);
+    color: #850d23;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.featured-package .btn {
+    background: linear-gradient(135deg, #ffe29a, #d4af37);
+    color: #850d23;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .tet-menu-list {
+        grid-template-columns: 1fr;
+    }
+
+    .tet-package-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+/* ==============================
+   TET 2027 - DETAIL OVERVIEW
+================================ */
+
+.tet-detail-image {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.tet-detail-image img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.tet-detail-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #ffe29a, #d4af37);
+    color: #850d23;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 30px;
+}
+
+.tet-detail-intro {
+    margin: 25px 0;
+}
+
+.tet-detail-intro h2 {
+    color: #850d23;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.tet-detail-intro p {
+    color: #666666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.tet-detail-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.tet-info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 22px 12px;
+    background: #fff8ec;
+    border: 1px solid #eadbc1;
+    border-radius: 14px;
+}
+
+.tet-info-item i {
+    font-size: 26px;
+    color: #b99736;
+}
+
+.tet-info-item strong {
+    font-size: 20px;
+    color: #850d23;
+}
+
+.tet-info-item span {
+    font-size: 13px;
+    color: #777777;
+}
+
+@media (max-width: 768px) {
+
+    .tet-detail-image img {
+        height: 220px;
+    }
+
+    .tet-detail-intro h2 {
+        font-size: 26px;
+    }
+
+    .tet-detail-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+}
+/* ==============================
+   TET 2027 - BOOKING FORM
+================================ */
+
+#bookingForm {
+    background: #fffdf8;
+    border: 1px solid #e4d4b5;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(133, 13, 35, 0.08);
+}
+
+#bookingForm h3 {
+    color: #850d23;
+    font-size: 22px;
+    padding-bottom: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e4d4b5;
+}
+
+#bookingForm h3:first-child {
+    margin-top: 0;
+}
+
+#bookingForm h3 i {
+    color: #b99736;
+    margin-right: 8px;
+}
+
+#bookingForm .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#bookingForm .form-group label {
+    display: block;
+    color: #850d23;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+#bookingForm input:not([type="checkbox"]):not([type="radio"]),
+#bookingForm select,
+#bookingForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #e4d4b5;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+#bookingForm input:focus,
+#bookingForm select:focus,
+#bookingForm textarea:focus {
+    outline: none;
+    border-color: #b99736;
+    box-shadow: 0 0 0 3px rgba(185, 151, 54, 0.15);
+}
+
+#bookingForm button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #850d23, #580812);
+    color: #ffe29a;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#bookingForm button[type="submit"]:hover {
+    background: #a4162d;
+    box-shadow: 0 5px 15px rgba(133, 13, 35, 0.2);
+}
+
+@media (max-width: 768px) {
+    #bookingForm {
+        padding: 18px;
+    }
+
+    #bookingForm .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #bookingForm h3 {
+        font-size: 20px;
+    }
+}
+/* ==============================
+   TET 2027 - BOOKING SUMMARY
+================================ */
+
+#summaryService,
+#summaryPackage,
+#summaryPrice,
+#summaryGuests {
+    color: #850d23;
+    font-weight: 600;
+}
+
+#totalPrice {
+    display: block;
+    color: #850d23;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.booking-summary {
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #fff2d6
+    );
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(133, 13, 35, 0.08);
+}
+
+.booking-summary h3 {
+    color: #850d23;
+    font-size: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #d4af37;
+}
+
+.booking-summary h3 i {
+    color: #b99736;
+    margin-right: 8px;
+}
+
+.booking-summary .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eadbc1;
+}
+
+.booking-summary .summary-total {
+    margin-top: 20px;
+    padding: 20px;
+    background: #850d23;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+.booking-summary .summary-total #totalPrice {
+    color: #ffe29a;
+}
+
+@media (max-width: 768px) {
+
+    .booking-summary {
+        padding: 18px;
+    }
+
+    #totalPrice {
+        font-size: 28px;
+    }
+
+}
+/* =================================
+   TET 2027 - LOGIN & REGISTER
+================================= */
+
+#loginBtn,
+.btn-login {
+    background: #a6192e;
+    color: #ffffff;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+#loginBtn:hover,
+.btn-login:hover {
+    background: #781323;
+    color: #f5d98b;
+}
+
+#loginModal h2,
+#registerModal h2 {
+    color: #a6192e;
+    font-weight: 700;
+    text-align: center;
+}
+
+#loginModal label,
+#registerModal label {
+    color: #70202b;
+    font-weight: 600;
+}
+
+#loginModal input,
+#registerModal input {
+    background: #fffcf6;
+    border: 1px solid #e4d2ad;
+    border-radius: 10px;
+    padding: 13px;
+}
+
+#loginModal input:focus,
+#registerModal input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+#loginForm button[type="submit"],
+#registerForm button[type="submit"] {
+    background: linear-gradient(
+        135deg, #a6192e, #781323
+    );
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+}
+
+#loginForm button[type="submit"]:hover,
+#registerForm button[type="submit"]:hover {
+    background: #c62828;
+}
+
+#showRegister,
+#showLogin {
+    color: #a6192e;
+    font-weight: 600;
+}
+/* TET 2027 - ACCOUNT MODAL */
+
+#closeLogin,
+#closeRegister {
+    color: #a6192e;
+    transition: all 0.3s ease;
+}
+
+#closeLogin:hover,
+#closeRegister:hover {
+    color: #d4af37;
+    transform: rotate(90deg);
+}
+
+#loginModal input:-webkit-autofill,
+#registerModal input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #fffcf6 inset;
+    -webkit-text-fill-color: #333333;
+}
+/* =================================
+   TET 2027 - CUSTOMER FEEDBACK
+================================= */
+
+.feedback-card {
+    background: #ffffff;
+    border: 1px solid #e9d5ad;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(100, 20, 30, 0.08);
+    transition: all 0.3s ease;
+}
+
+.feedback-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-5px);
+}
+
+.feedback-stars {
+    color: #d4af37;
+    letter-spacing: 3px;
+}
+
+.feedback-content {
+    color: #555555;
+    line-height: 1.8;
+}
+
+.feedback-avatar {
+    background: linear-gradient(
+        135deg, #a6192e, #781323
+    );
+    color: #ffffff;
+    border: 2px solid #d4af37;
+}
+
+.feedback-user h4 {
+    color: #a6192e;
+}
+
+.feedback-user span {
+    color: #888888;
+}
+
+#feedbackPrev,
+#feedbackNext {
+    background: #ffffff;
+    color: #a6192e;
+    border: 1px solid #d4af37;
+}
+
+#feedbackPrev:hover,
+#feedbackNext:hover {
+    background: #a6192e;
+    color: #ffffff;
+}
+
+#openFeedbackModal {
+    background: #a6192e;
+    color: #ffffff;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+}
+
+#openFeedbackModal:hover {
+    background: #781323;
+}
+/* TET 2027 - FEEDBACK FINAL STYLE */
+
+section:has(#feedbackSlider) {
+    background: #fff8ee;
+}
+
+section:has(#feedbackSlider) h2 {
+    color: #a6192e !important;
+}
+
+.feedback-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e9d5ad;
+}
+
+.feedback-card .feedback-user {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.feedback-card .feedback-user h4 {
+    color: #a6192e !important;
+}
+
+.feedback-card .feedback-avatar,
+.customer-feedback .feedback-avatar {
+    background: linear-gradient(
+        135deg, #a6192e, #781323
+    ) !important;
+    color: #ffffff;
+    border: 2px solid #d4af37;
+}
+
+.feedback-card .feedback-stars {
+    color: #c9a227;
+}
+
+.feedback-card .feedback-content {
+    line-height: 1.8;
+    flex-grow: 1;
+}
+/* =================================
+   TET 2027 - FEEDBACK MODAL
+================================= */
+
+#feedbackModal h2,
+#feedbackModal h3 {
+    color: #a6192e;
+}
+
+#feedbackModal label {
+    color: #70202b;
+    font-weight: 600;
+}
+
+#feedbackModal input,
+#feedbackModal textarea {
+    background: #fffcf6;
+    border: 1px solid #e4d2ad;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+#feedbackModal input:focus,
+#feedbackModal textarea:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+#feedbackRating button {
+    color: #d8d8d8;
+    transition: all 0.2s ease;
+}
+
+#feedbackRating button.active {
+    color: #d4af37;
+}
+
+#feedbackRating button:hover {
+    color: #d4af37;
+    transform: scale(1.15);
+}
+
+#ratingText {
+    color: #a6192e;
+    font-weight: 600;
+}
+
+#feedbackForm button[type="submit"] {
+    background: linear-gradient(
+        135deg, #a6192e, #781323
+    );
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    width: 100%;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#feedbackForm button[type="submit"]:hover {
+    background: #c62828;
+}
+/* =================================
+   TET 2027 - ABOUT SECTION
+================================= */
+
+#about {
+    background: #fff8ee;
+}
+
+#about h2 {
+    color: #a6192e;
+}
+
+#about .about-image img {
+    border-radius: 24px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 12px 30px rgba(100, 20, 30, 0.12);
+}
+
+.tet-about-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+}
+
+.tet-about-item {
+    background: #ffffff;
+    border: 1px solid #e9d5ad;
+    border-radius: 14px;
+    padding: 18px;
+    transition: all 0.3s ease;
+}
+
+.tet-about-item:hover {
+    transform: translateY(-4px);
+    border-color: #d4af37;
+}
+
+.tet-about-item i {
+    color: #a6192e;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.tet-about-item h4 {
+    color: #a6192e;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.tet-about-item p {
+    color: #777777;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 576px) {
+    .tet-about-features {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   TET 2027 - CONTACT SECTION
+================================= */
+
+#contact {
+    background: #fff8ee;
+}
+
+#contact .section-heading h2 {
+    color: #a6192e;
+}
+
+#contact .contact-grid {
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* CONTACT INFORMATION */
+
+#contact .contact-information {
+    background: linear-gradient(
+        135deg, #a6192e, #650e1c
+    );
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 36px;
+    border: 1px solid #d4af37;
+    box-shadow: 0 12px 30px rgba(100, 20, 30, 0.12);
+}
+
+.tet-contact-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.15);
+    color: #f5d78e;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+#contact .contact-information h3 {
+    color: #f5d78e;
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+#contact .contact-information p {
+    color: #fff5e5;
+    line-height: 1.8;
+}
+
+#contact .contact-item {
+    color: #ffffff;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#contact .contact-item i {
+    color: #f5d78e;
+    font-size: 18px;
+    width: 24px;
+}
+
+/* NEW YEAR WISH */
+
+.tet-contact-wish {
+    border-top: 1px solid rgba(212, 175, 55, 0.5);
+    margin-top: 30px;
+    padding-top: 25px;
+}
+
+.tet-contact-wish i {
+    color: #f5d78e;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.tet-contact-wish h4 {
+    color: #f5d78e;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+/* CONTACT FORM */
+
+#contact .contact-form {
+    background: #ffffff;
+    border: 1px solid #e9d5ad;
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 12px 30px rgba(100, 20, 30, 0.06);
+}
+
+#contact .contact-form h3 {
+    color: #a6192e;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.tet-contact-description {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+#contact .contact-form label {
+    color: #70202b;
+    font-weight: 600;
+}
+
+#contact .contact-form input,
+#contact .contact-form textarea {
+    background: #fffcf6;
+    border: 1px solid #e4d2ad;
+    border-radius: 12px;
+    padding: 14px;
+    width: 100%;
+}
+
+#contact .contact-form input:focus,
+#contact .contact-form textarea:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+#contact .contact-form button {
+    background: linear-gradient(
+        135deg, #a6192e, #781323
+    );
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-weight: 600;
+}
+
+#contact .contact-form button:hover {
+    background: #c62828;
+}
+
+.tet-contact-note {
+    color: #999999;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 14px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    #contact .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #contact .contact-information,
+    #contact .contact-form {
+        padding: 24px;
+    }
+}
+/* =================================
+   TET 2027 - FOOTER
+================================= */
+
+.footer {
+    background: linear-gradient(
+        135deg, #881426, #500b16
+    );
+    color: #fff5e5;
+    padding: 60px 0 0;
+    border-top: 4px solid #d4af37;
+}
+
+.footer .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    padding-bottom: 40px;
+}
+
+/* FOOTER BRAND */
+
+.footer .footer-brand h2 {
+    color: #f5d78e;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.footer .footer-brand span {
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.footer .footer-brand p {
+    color: #fff5e5;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.tet-footer-slogan {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f5d78e;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    padding: 10px 18px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* FOOTER LINKS */
+
+.footer h3 {
+    color: #f5d78e;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.footer .footer-links a {
+    display: block;
+    color: #fff5e5;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer .footer-links a:hover {
+    color: #f5d78e;
+    transform: translateX(5px);
+}
+
+/* FOOTER CONTACT */
+
+.footer .footer-contact p {
+    color: #fff5e5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.footer .footer-contact i {
+    color: #d4af37;
+    width: 22px;
+    margin-right: 5px;
+}
+
+/* NEW YEAR WISH */
+
+.tet-footer-wish {
+    text-align: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 32px 15px;
+}
+
+.tet-footer-wish h2 {
+    color: #f5d78e;
+    font-size: 30px;
+    margin: 16px 0 10px;
+}
+
+.tet-footer-wish p {
+    color: #fff5e5;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.tet-footer-decoration {
+    color: #d4af37;
+    font-size: 14px;
+}
+
+/* FOOTER BOTTOM */
+
+.footer .footer-bottom {
+    background: rgba(0, 0, 0, 0.15);
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.footer .footer-bottom p {
+    color: #e8cbbd;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .footer .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer {
+        padding-top: 40px;
+    }
+
+    .tet-footer-wish h2 {
+        font-size: 24px;
+    }
+
+    .tet-footer-wish p {
+        font-size: 13px;
+    }
+}
+
+/* =================================
+   TET 2027 - FOOTER
+================================= */
+
+.footer {
+    background: linear-gradient(
+        135deg, #881426, #500b16
+    );
+    color: #fff5e5;
+    padding: 60px 0 0;
+    border-top: 4px solid #d4af37;
+}
+
+.footer .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    padding-bottom: 40px;
+}
+
+/* FOOTER BRAND */
+
+.footer .footer-brand h2 {
+    color: #f5d78e;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.footer .footer-brand span {
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.footer .footer-brand p {
+    color: #fff5e5;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.tet-footer-slogan {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f5d78e;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    padding: 10px 18px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* FOOTER LINKS */
+
+.footer h3 {
+    color: #f5d78e;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.footer .footer-links a {
+    display: block;
+    color: #fff5e5;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.footer .footer-links a:hover {
+    color: #f5d78e;
+    transform: translateX(5px);
+}
+
+/* FOOTER CONTACT */
+
+.footer .footer-contact p {
+    color: #fff5e5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.footer .footer-contact i {
+    color: #d4af37;
+    width: 22px;
+    margin-right: 5px;
+}
+
+/* NEW YEAR WISH */
+
+.tet-footer-wish {
+    text-align: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 32px 15px;
+}
+
+.tet-footer-wish h2 {
+    color: #f5d78e;
+    font-size: 30px;
+    margin: 16px 0 10px;
+}
+
+.tet-footer-wish p {
+    color: #fff5e5;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.tet-footer-decoration {
+    color: #d4af37;
+    font-size: 14px;
+}
+
+/* FOOTER BOTTOM */
+
+.footer .footer-bottom {
+    background: rgba(0, 0, 0, 0.15);
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.footer .footer-bottom p {
+    color: #e8cbbd;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 4px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .footer .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer {
+        padding-top: 40px;
+    }
+
+    .tet-footer-wish h2 {
+        font-size: 24px;
+    }
+
+    .tet-footer-wish p {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   [DEV: Thảo] CSS NÚT GIỎ HÀNG VÀ DRAWER
+   Module 2.4.1
+========================================= */
+
+/* Nút Giỏ hàng trên Header */
+.btn-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.btn-cart:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Badge đếm số gói tiệc */
+.cart-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 50px;
+    background: #dc2626;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Khóa cuộn trang khi mở giỏ hàng */
+body.cart-open {
+    overflow: hidden;
+}
+
+/* Lớp nền tối */
+.cart-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.cart-drawer-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Khung Drawer */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 440px;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #ffffff;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.cart-drawer.is-open {
+    transform: translateX(0);
+}
+
+/* Header Drawer */
+.cart-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.cart-drawer-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--primary, #333333);
+}
+
+.cart-close-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #333333;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cart-close-btn:hover {
+    background: #e5e7eb;
+}
+
+/* Nội dung Drawer */
+.cart-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* Trạng thái giỏ hàng trống */
+.cart-empty {
+    padding: 55px 15px;
+    text-align: center;
+    color: #888888;
+}
+
+.cart-empty i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #cccccc;
+}
+
+.cart-empty p {
+    font-size: 15px;
+}
+
+/* Sản phẩm trong giỏ */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #333333;
+}
+
+.cart-item-info p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #777777;
+}
+
+.cart-item-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Tăng giảm số khách */
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-quantity button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.cart-quantity button:hover {
+    background: #f3f4f6;
+}
+
+.cart-quantity span {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Thành tiền từng gói */
+.cart-item-total {
+    font-size: 14px;
+    color: var(--primary, #333333);
+}
+
+/* Nút xóa */
+.cart-remove-btn {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Footer Drawer */
+.cart-drawer-footer {
+    padding: 20px;
+    border-top: 1px solid #eeeeee;
+    background: #ffffff;
+}
+
+/* Tổng tiền */
+.cart-subtotal {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.cart-subtotal strong {
+    color: var(--primary, #333333);
+    font-size: 17px;
+}
+
+/* Nút tiến hành đặt tiệc */
+.cart-checkout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    background: var(--primary, #333333);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.cart-checkout-btn:hover {
+    opacity: 0.85;
+}
+
+/* Responsive điện thoại */
+@media (max-width: 576px) {
+    .cart-drawer {
+        width: 100%;
+    }
+
+    .cart-drawer-header {
+        padding: 16px;
+    }
+
+    .cart-drawer-body {
+        padding: 16px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+    }
+
+    .cart-item-controls {
+        align-items: flex-start;
+    }
+}

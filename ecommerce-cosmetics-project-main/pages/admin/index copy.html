@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — Quản lý hệ thống</title>
+  <!-- Kế thừa biến màu / font của dự án hiện có -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    :root {
+      --adm-primary: #0f766e;
+      --adm-primary-hover: #0d5e58;
+      --adm-danger: #dc2626;
+      --adm-text: #0f172a;
+      --adm-muted: #64748b;
+      --adm-glass: rgba(255, 255, 255, 0.88);
+      --adm-glass-strong: rgba(255, 255, 255, 0.96);
+      --adm-border: rgba(15, 23, 42, 0.10);
+      --adm-radius: 14px;
+      --adm-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body.admin-body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--adm-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      /* Giữ background thương hiệu từ thư mục images/ hiện có */
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.62), rgba(15, 118, 110, 0.35)),
+        url('/images/hero.jpg') center/cover fixed no-repeat;
+    }
+
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .admin-sidebar {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #f8fafc;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .brand-box {
+      padding: 8px 12px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 10px;
+    }
+    .brand-box h2 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+    .brand-box small { color: #cbd5e1; }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
+    .nav-btn.active { background: var(--adm-primary); color: #fff; box-shadow: 0 6px 16px rgba(15, 118, 110, 0.35); }
+
+    /* Main area */
+    .admin-main { display: flex; flex-direction: column; min-width: 0; }
+    .admin-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 28px;
+      background: var(--adm-glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--adm-border);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .search-input {
+      width: min(280px, 42vw);
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--adm-border);
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--adm-primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+
+    .admin-content { padding: 24px 28px 40px; max-width: 1360px; width: 100%; margin: 0 auto; }
+
+    /* KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--adm-glass-strong);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--adm-radius);
+      padding: 16px 18px;
+      box-shadow: var(--adm-shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--adm-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 6px; color: var(--adm-text); }
+
+    /* Toolbar & Table Card */
+    .panel {
+      background: var(--adm-glass-strong);
+      border-radius: var(--adm-radius);
+      box-shadow: var(--adm-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+    }
+    .panel-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--adm-border);
+      flex-wrap: wrap;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .data-table th {
+      background: rgba(241, 245, 249, 0.9);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 13px 16px;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--adm-border);
+    }
+    .data-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--adm-border);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:hover { background: rgba(15, 118, 110, 0.04); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-role { background: #e0f2fe; color: #075985; }
+    .badge-off { background: #fee2e2; color: #991b1b; }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--adm-border);
+      background: #fff;
+      color: var(--adm-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: var(--adm-primary); color: #fff; border-color: var(--adm-primary); }
+    .btn-primary:hover { background: var(--adm-primary-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-danger { color: var(--adm-danger); border-color: #fecaca; background: #fef2f2; }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--adm-border); }
+    .empty-state { padding: 36px; text-align: center; color: var(--adm-muted); }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
+      display: none; z-index: 40;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; inset: 0 0 0 auto; width: min(460px, 100vw);
+      background: #fff; box-shadow: -12px 0 36px rgba(15, 23, 42, 0.18);
+      display: none; flex-direction: column; z-index: 50;
+    }
+    .drawer.open { display: flex; }
+    .drawer-header, .drawer-footer {
+      padding: 16px 20px; border-bottom: 1px solid var(--adm-border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-footer { border-bottom: 0; border-top: 1px solid var(--adm-border); justify-content: flex-end; gap: 10px; }
+    .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
+    .field input, .field select, .field textarea {
+      padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; font-weight: 400;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--adm-primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    @media (max-width: 900px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar { flex-direction: row; overflow-x: auto; padding: 10px; align-items: center; }
+      .brand-box { display: none; }
+      .nav-btn { white-space: nowrap; width: auto; }
+    }
+  </style>
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="brand-box">
+        <h2>Admin Console</h2>
+        <small>Quản lý bán hàng & Phân quyền</small>
+      </div>
+      <button class="nav-btn active" data-table="products">Sản phẩm</button>
+      <button class="nav-btn" data-table="categories">Danh mục</button>
+      <button class="nav-btn" data-table="orders">Đơn hàng</button>
+      <button class="nav-btn" data-table="services">Gói dịch vụ</button>
+      <button class="nav-btn" data-table="accounts">Người dùng & Quyền</button>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <strong id="pageTitle" style="font-size:17px;">Quản lý Sản phẩm</strong>
+        </div>
+        <div class="topbar-right">
+          <input id="globalSearch" class="search-input" type="search" placeholder="Tìm nhanh trong bảng..." />
+          <span id="currentUserBadge" class="badge badge-role">Admin</span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <section class="panel">
+          <div class="panel-toolbar">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button id="btnReload" class="btn">Tải lại từ DB</button>
+              <span id="recordCount" style="font-size:13px;color:var(--adm-muted);"></span>
+            </div>
+            <button id="btnCreate" class="btn btn-primary">+ Thêm mới</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-modal="true">
+    <div class="drawer-header">
+      <h3 id="drawerTitle" style="margin:0;">Thêm mới</h3>
+      <button id="btnCloseDrawer" class="btn btn-sm">Đóng</button>
+    </div>
+    <form id="entityForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <div class="drawer-body" id="formFields"></div>
+      <div class="drawer-footer">
+        <button type="button" id="btnCancel" class="btn">Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu vào Database</button>
+      </div>
+    </form>
+  </aside>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

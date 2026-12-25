@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../../">
+  <title>Hồ sơ cá nhân | TEAVENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile-card { max-width: 720px; margin: 28px auto; padding: 28px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
+    .profile-form { display: grid; gap: 16px; }
+    .profile-form[hidden] { display: none; }
+    .profile-form label { display: grid; gap: 7px; color: #374151; font-weight: 600; }
+    .profile-form input { box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+    .profile-form input:focus { outline: 2px solid #8b1e24; outline-offset: 1px; }
+    .profile-form input[readonly] { background: #f3f4f6; color: #6b7280; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .profile-actions [hidden] { display: none; }
+    #profile-status { min-height: 24px; }
+    .orders-list { display: grid; gap: 14px; margin-top: 18px; }
+    .order-card { padding: 18px; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .order-card h3 { margin: 0; color: #8b1e24; }
+    .order-card-header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .order-card-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 18px; margin: 14px 0; }
+    .order-card-details p, .order-items p { margin: 0; }
+    .order-items { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+    @media (max-width: 600px) { .profile-card { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo"><i class="fa-solid fa-mug-hot"></i><div><h1>TEAVENTO</h1><span>HỒ SƠ KHÁCH HÀNG</span></div></a>
+      <nav class="navigation" id="navigation">
+        <a href="index.html">Trang chủ</a>
+        <a href="pages/booking/index.html">Đặt tiệc</a>
+        <a href="#customer-orders">Quản lý đơn hàng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="profile-card">
+        <span class="section-label">TÀI KHOẢN KHÁCH HÀNG</span>
+        <h2>Quản lý hồ sơ</h2>
+        <p>Chỉnh sửa thông tin liên hệ và doanh nghiệp của bạn.</p>
+        <p id="profile-status" role="status" aria-live="polite">Đang tải hồ sơ...</p>
+
+        <form id="profile-form" class="profile-form" hidden>
+          <label for="profile-full-name">Họ và tên
+            <input id="profile-full-name" name="full_name" type="text" maxlength="150" autocomplete="name" required>
+          </label>
+          <label for="profile-email">Email đăng nhập
+            <input id="profile-email" name="email" type="email" readonly>
+          </label>
+          <label for="profile-phone">Số điện thoại
+            <input id="profile-phone" name="phone" type="tel" maxlength="30" autocomplete="tel">
+          </label>
+          <label for="profile-address">Địa chỉ
+            <input id="profile-address" name="address" type="text" maxlength="500" autocomplete="street-address">
+          </label>
+          <label for="profile-company">Tên công ty
+            <input id="profile-company" name="company_name" type="text" maxlength="150" autocomplete="organization">
+          </label>
+          <p id="profile-updated"></p>
+        </form>
+        <div class="profile-actions">
+          <button type="submit" form="profile-form" class="btn btn-primary" id="profile-save" hidden>Lưu thay đổi</button>
+          <button type="button" class="btn btn-outline" id="profile-logout">Đăng xuất</button>
+        </div>
+      </div>
+
+      <section class="profile-card" id="customer-orders">
+        <span class="section-label">YOUR ORDERS</span>
+        <h2>Quản lý đơn hàng</h2>
+        <p>Theo dõi lịch tổ chức, thanh toán và trạng thái các đơn đặt tiệc.</p>
+        <p id="orders-status" role="status" aria-live="polite">Đang tải đơn hàng...</p>
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>© 2027 TEAVENTO. All rights reserved.</p>
+      <a href="index.html">Về trang chủ</a>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</body>
+</html>

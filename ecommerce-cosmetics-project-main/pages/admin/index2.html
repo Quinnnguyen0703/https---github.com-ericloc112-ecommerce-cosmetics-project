@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../../">
+  <title>Admin Dashboard | TEAVENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-header-actions { display: flex; align-items: center; gap: 12px; }
+    .admin-status { min-height: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin: 24px 0; }
+    .kpi-card, .admin-panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+    .kpi-card { padding: 20px; border-left: 4px solid #8b1e24; }
+    .kpi-card span { font-size: 13px; color: #6b7280; }
+    .kpi-card h3 { font-size: 22px; color: #8b1e24; margin: 6px 0 0; }
+    .admin-panel { padding: 22px; margin-bottom: 24px; }
+    .table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; min-width: 760px; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+    .admin-table th, .admin-table td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+    .admin-table th { background: #fdf8f6; color: #8b1e24; }
+    .admin-table input, .admin-table textarea, .admin-table select, .inline-form input, .inline-form textarea { box-sizing: border-box; width: 100%; min-width: 120px; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+    .admin-table textarea, .inline-form textarea { min-height: 60px; resize: vertical; }
+    .inline-form { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) auto; align-items: end; gap: 10px; margin-top: 12px; }
+    .inline-form label { display: grid; gap: 6px; font-weight: 600; }
+    .row-actions { display: flex; gap: 8px; align-items: center; }
+    .row-status { display: block; min-width: 100px; margin-top: 4px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .inline-form { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } .admin-panel { padding: 16px; } .inline-form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo"><i class="fa-solid fa-mug-hot"></i><div><h1>TEAVENTO</h1><span>ADMIN PORTAL</span></div></a>
+      <nav class="navigation" id="navigation">
+        <a href="#admin-customers">Khách hàng</a>
+        <a href="#admin-orders">Đơn hàng</a>
+        <a href="#admin-bookings">Yêu cầu cũ</a>
+        <a href="#admin-categories">Danh mục</a>
+        <a href="#admin-services">Gói dịch vụ</a>
+      </nav>
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn btn-outline">Trang chủ</a>
+        <button type="button" class="btn btn-primary" id="admin-logout">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="section-label">ADMIN DASHBOARD & CRUD</span>
+      <h2>Quản trị TEAVENTO</h2>
+      <p id="admin-status" class="admin-status" role="status" aria-live="polite"></p>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Khách hàng</span><h3 id="kpi-customers">—</h3></div>
+        <div class="kpi-card"><span>Đơn hàng</span><h3 id="kpi-orders">—</h3></div>
+        <div class="kpi-card"><span>Đơn chờ xác nhận</span><h3 id="kpi-pending">—</h3></div>
+        <div class="kpi-card"><span>Yêu cầu đặt tiệc cũ</span><h3 id="kpi-bookings">—</h3></div>
+        <div class="kpi-card"><span>Danh mục sản phẩm</span><h3 id="kpi-categories">—</h3></div>
+      </div>
+
+      <section class="admin-panel" id="admin-customers">
+        <h3>Quản lý thông tin khách hàng</h3>
+        <p id="customers-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Tài khoản</th><th>Email</th><th>Họ tên</th><th>Điện thoại</th><th>Địa chỉ</th><th>Công ty</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="admin-customers-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="admin-orders">
+        <h3>Quản lý đơn hàng</h3>
+        <p id="orders-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Mã đơn / khách hàng</th><th>Sự kiện</th><th>Địa điểm</th><th>Khách</th><th>Món & gói</th><th>Tạm tính / giảm / tổng</th><th>Thanh toán</th><th>Trạng thái / thao tác</th></tr>
+            </thead>
+            <tbody id="admin-orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="admin-bookings">
+        <h3>Yêu cầu đặt tiệc từ bảng bookings</h3>
+        <p id="bookings-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Khách hàng</th><th>Sự kiện</th><th>Dịch vụ</th><th>Địa điểm</th><th>Số khách</th><th>Tổng tiền</th><th>Ghi chú</th><th>Trạng thái</th></tr>
+            </thead>
+            <tbody id="admin-bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="admin-categories">
+        <h3>Quản lý danh mục sản phẩm</h3>
+        <form id="form-add-category" class="inline-form">
+          <label for="new-category-name">Tên danh mục
+            <input id="new-category-name" name="name" maxlength="150" required>
+          </label>
+          <label for="new-category-slug">Slug (chữ thường, số, dấu gạch ngang)
+            <input id="new-category-slug" name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="100" required>
+          </label>
+          <label for="new-category-description">Mô tả
+            <textarea id="new-category-description" name="description" maxlength="1000"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Thêm danh mục</button>
+        </form>
+        <p id="categories-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Tên danh mục</th><th>Slug</th><th>Mô tả</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="admin-categories-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="admin-services">
+        <h3>Gói dịch vụ từ bảng services</h3>
+        <p id="services-status" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Tên dịch vụ</th><th>Danh mục</th><th>Đơn giá / khách</th><th>Khách tối thiểu</th><th>Nổi bật</th></tr>
+            </thead>
+            <tbody id="admin-services-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
